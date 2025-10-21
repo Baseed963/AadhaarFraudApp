@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Aadhaar Fraud Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ AI-Powered Aadhaar Fraud Detection</h1>
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" accept="image/*" required>
+            <button type="submit">Upload & Analyze</button>
+        </form>
+
+        {% if text %}
+        <div class="results">
+            <h2>Extracted Text:</h2>
+            <pre>{{ text }}</pre>
+
+            <h2>Fraud Score: {{ score }}%</h2>
+            <p class="result {{ 'fake' if result == 'Fake Aadhaar suspected' else 'genuine' }}">
+                {{ result }}
+            </p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
